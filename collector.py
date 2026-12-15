@@ -13,11 +13,18 @@ while True:
     memory = psutil.virtual_memory().percent
     disk = psutil.disk_usage("/").percent
 
+    network = psutil.net_io_counters()
+
+    bytes_sent = network.bytes_sent
+    bytes_received = network.bytes_recv
+
     data = {
         "timestamp": [timestamp],
         "cpu": [cpu],
         "memory": [memory],
-        "disk": [disk]
+        "disk": [disk],
+        "bytes_sent": [bytes_sent],
+        "bytes_received": [bytes_received]
     }
 
     df = pd.DataFrame(data)
@@ -30,7 +37,9 @@ while True:
         f"[{timestamp}] "
         f"CPU: {cpu}% | "
         f"Memory: {memory}% | "
-        f"Disk: {disk}%"
+        f"Disk: {disk}% | "
+        f"Sent: {bytes_sent} | "
+        f"Received: {bytes_received}"
     )
 
     time.sleep(60)
