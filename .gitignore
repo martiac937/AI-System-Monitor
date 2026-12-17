@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI System Montior - Generated Data
+data/metrics.csv
